@@ -47,7 +47,7 @@ let products = [
     { bodega: "EL ENEMIGO (Bodega Aleanna)", nombre: "Gran Enemigo (Cepillo / Agrelo / Chacayes / Corte)", precio: 42000, precioMinorista: 45000 },
     { bodega: "EL ENEMIGO (Bodega Aleanna)", nombre: "Gran Enemigo Gualtallary 2023 - 100 PTS", precio: 55000, precioMinorista: 56500 },
     { bodega: "EL ENEMIGO (Bodega Aleanna)", nombre: "Bonarda (El Mirador / El Barranco / El Paraíso)", precio: 26000, precioMinorista: 28000 },
-    { bodega: "EL ESTECO", nombre: "Blend de Extremos Malbec-Malbec (AGOTADO)", precio: 19500, precioMinorista: 23500 },
+    { bodega: "EL ESTECO", nombre: "Blend de Extremos Malbec-Malbec (AGOTADO)", precio: 17000, precioMinorista: 18000 },
     { bodega: "EL ESTECO", nombre: "Old Vines Malbec", precio: 25000, precioMinorista: 27000 },
     { bodega: "ERNESTO CATENA", nombre: "Animal Colors Blend de Tintas Orgánico (OFERTA)", precio: 13000, precioMinorista: 15000 },
     { bodega: "ERNESTO CATENA", nombre: "Tikal Amorio Malbec", precio: 28500, precioMinorista: 31000 },
