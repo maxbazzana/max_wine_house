@@ -103,7 +103,6 @@ let products = [
     { bodega: "SALENTEIN", nombre: "Primus Chardonnay (OFERTA)", precio: 36000, precioMinorista: 38000 },
     { bodega: "SALENTEIN", nombre: "Primus Malbec", precio: 51000, precioMinorista: 53000 },
     { bodega: "SALENTEIN", nombre: "Gran VU Blend", precio: 98000, uCaja: 3, precioMinorista: 99900 },
-    { bodega: "SOLOCONTIGO", nombre: "Develado Cab. Sauv-Cab. Franc (OFERTA)", precio: 18500, precioMinorista: 21000 },
     { bodega: "SOLOCONTIGO", nombre: "Casa de las Musas Blend (OFERTA)", precio: 29500, precioMinorista: 32000 },
     { bodega: "SOTTANO", nombre: "Barrabás Cabernet Franc (OFERTA)", precio: 33000, precioMinorista: 36000 },
     { bodega: "SOTTANO", nombre: "Judas Blend", precio: 68000, uCaja: 3, precioMinorista: 69900 },
