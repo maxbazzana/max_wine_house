@@ -14,7 +14,6 @@ let products = [
     { bodega: "ALTOS LAS HORMIGAS", nombre: "Jardín de Hormigas Meteora Malbec (OFERTA)", precio: 46000, precioMinorista: 49000 },
     { bodega: "ALTOS LAS HORMIGAS", nombre: "Appellation Malbec (Paraje Altamira / Paraje Gualtallary)", precio: 58000, precioMinorista: 59900 },
     { bodega: "ANTUCURA", nombre: "La Folie Blend", precio: 23000, precioMinorista: 25000 },
-    { bodega: "ANTUCURA", nombre: "Single Vineyard (Malbec / Pinot Noir) (AGOTADO)", precio: 27000, precioMinorista: 29900 },
     { bodega: "ATAMISQUE", nombre: "Catalpa Assemblage", precio: 18000, precioMinorista: 19900 },
     { bodega: "ATAMISQUE", nombre: "Finca Andrea Malbec (Vistalba / Consulta)", precio: 39000, precioMinorista: 42000 },
     { bodega: "BRESSIA", nombre: "Lagrima Canela (Blend de blancos)", precio: 29000, precioMinorista: 32000 },
