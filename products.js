@@ -137,3 +137,18 @@ products.forEach(p => {
     p.caja = p.precio * unidades;
 });
 // --- FIN BLOQUE DE LÓGICA ---
+
+// ===== ACEITES DE OLIVA =====
+// Precio único por unidad (no hay precio por caja). Cada aceite cuenta como 1 unidad dentro de la caja mixta de 6.
+// "foto" es el archivo dentro de la carpeta aceites/. Para opciones (botella / lata) se usa el paréntesis con "/", igual que en los vinos.
+// Para marcar (AGOTADO) o (PRÓXIMAMENTE), agregarlo al nombre igual que en los vinos.
+const aceites = [
+    { marca: "LAUR", nombre: "Gran Laur Ultra Premium 750 ml con estuche", precio: 153300, foto: "gran-laur.webp" },
+    { marca: "LAUR", nombre: "Gran Mendoza Premium 500 ml", precio: 18500, foto: "laur-gran-mendoza-500.webp" },
+    { marca: "LAUR", nombre: "Virgen Extra 500 ml", precio: 14000, foto: "laur-virgen-extra-500.webp" },
+    { marca: "LAUR", nombre: "Cruz de Piedra Orgánico 500 ml (Botella / Lata)", precio: 17000, foto: "laur-cruz-de-piedra.webp" },
+    { marca: "FAMILIA ZUCCARDI", nombre: "Arauco 500 ml", precio: 28000, foto: "zuccardi-arauco.webp" },
+    { marca: "FAMILIA ZUCCARDI", nombre: "Genovesa 500 ml", precio: 22000, foto: "zuccardi-genovesa.webp" },
+    { marca: "FAMILIA ZUCCARDI", nombre: "Picual 500 ml", precio: 22000, foto: "zuccardi-picual.webp" },
+    { marca: "FAMILIA ZUCCARDI", nombre: "Coratina 500 ml", precio: 22000, foto: "zuccardi-coratina.webp" }
+];

@@ -336,6 +336,15 @@
         }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
+        /* ACEITES DE OLIVA */
+        .oils-title { grid-column: 1 / -1; margin-top: 25px; padding: 20px 5px 5px; border-top: 2px solid #eee; scroll-margin-top: 90px; }
+        .oils-title h2 { margin: 0 0 6px; color: var(--primary); font-size: 1.6rem; }
+        .oils-title p { margin: 0; color: #666; font-size: 0.95rem; }
+        .card-image-container.oil-image { background: #fff; animation: none; height: 240px; }
+        .card-image-container.oil-image img { max-height: 95%; filter: none; border-radius: 0; }
+        /* Con el botón de aceites hay 4 íconos: en celulares se achican un poco para que entre el nombre */
+        @media (max-width: 420px) { .header-actions { gap: 5px; } .cart-icon { padding: 0 7px; min-width: 38px; min-height: 40px; } }
+
         /* GRID PRODUCTOS */
         .container { 
             max-width: 1200px; 
@@ -647,6 +656,9 @@
             <a href="guia-mendoza.html" class="cart-icon" title="Guía para visitar bodegas en Mendoza">
                 🍇<span class="nav-text">Guía Mendoza</span>
             </a>
+            <div id="btn-aceites" class="cart-icon" onclick="goToOils()" title="Ver aceites de oliva">
+                🫒<span class="nav-text">Aceites</span>
+            </div>
             <div id="btn-ofertas" class="cart-icon" onclick="filterOffers()" style="background: var(--btn-offer); border-color: var(--btn-offer);" title="Ver Ofertas">
                 🔥<span class="nav-text">Ofertas</span>
             </div>

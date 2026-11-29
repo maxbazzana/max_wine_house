@@ -21,8 +21,13 @@ const TEXTOS_ES = {
     toastBottle: 'Botella agregada',
     emptyCart: 'Tu caja está vacía.',
     chosen: 'Elegida:',
-    missingOne: '⚠️ Falta <strong>1</strong> botella individual para completar la caja mixta de 6.',
-    missingMany: n => `⚠️ Faltan <strong>${n}</strong> botellas individuales para completar la caja mixta de 6.`,
+    missingOne: '⚠️ Falta <strong>1</strong> unidad (vino o aceite) para completar la caja mixta de 6.',
+    missingMany: n => `⚠️ Faltan <strong>${n}</strong> unidades (vinos o aceites) para completar la caja mixta de 6.`,
+    oilsTitle: '🫒 Aceites de Oliva',
+    oilsIntro: 'Cada aceite cuenta como una unidad dentro de la caja mixta de 6, igual que una botella de vino.',
+    addOil: '+1 Aceite',
+    toastOil: 'Aceite agregado',
+    option: 'Opción:',
     validOrder: '✅ ¡Pedido válido! Todo listo.',
     aliasCopied: 'Alias copiado',
     alertFill: 'Completá tus datos y la forma de pago.',
@@ -37,6 +42,7 @@ const money = n => M.cur + n.toLocaleString(M.locale);
 
 let cart = [];
 let displayedProducts = [];
+let displayedOils = [];
 let showingOffers = false;
 
 // ===== Entregas: miércoles y viernes, 9 a 18 h =====
@@ -240,6 +246,87 @@ function renderProducts() {
             </div>`;
         grid.appendChild(card);
     });
+    renderOils(grid, search, bodega);
+}
+
+// ===== Aceites de oliva =====
+// Se muestran al final del catálogo (no en "Ofertas" ni al filtrar por bodega).
+// Cada aceite se agrega como una unidad de la caja mixta de 6.
+function renderOils(grid, search, bodega) {
+    displayedOils = [];
+    if (typeof aceites === 'undefined' || showingOffers || bodega !== 'all') return;
+    displayedOils = aceites.filter(a => !search || a.nombre.toLowerCase().includes(search) || a.marca.toLowerCase().includes(search) || 'aceite oliva olive azeite'.includes(search));
+    if (displayedOils.length === 0) return;
+
+    const title = document.createElement('div');
+    title.id = 'aceites';
+    title.className = 'oils-title';
+    title.innerHTML = `<h2>${T.oilsTitle}</h2><p>${T.oilsIntro}</p>`;
+    grid.appendChild(title);
+
+    displayedOils.forEach((a, index) => {
+        const isAgotado = a.nombre.toUpperCase().includes("AGOTADO");
+        const isProximamente = a.nombre.toUpperCase().includes("PRÓXIMAMENTE");
+        const variants = extractVariants(a.nombre);
+        let displayName = a.nombre.replace(/\(AGOTADO\)/gi, "").replace(/\(PRÓXIMAMENTE\)/gi, "").trim();
+        if (variants) displayName = displayName.split('(')[0].trim();
+        const variantHTML = variants ? `
+            <div class="variant-selector">
+                <label>${T.option}</label>
+                <select id="oil-variant-${index}" class="variant-select">
+                    ${variants.map(v => `<option value="${v}">${v}</option>`).join('')}
+                </select>
+            </div>` : '';
+        const card = document.createElement('div');
+        card.className = 'card card-oil';
+        card.innerHTML = `
+            ${isAgotado ? '<div class="offer-badge" style="background-color: #555; right: 10px;">🚫 ' + T.soldOut + '</div>' : ''}
+            ${isProximamente ? '<div class="offer-badge" style="background-color: #555; right: 10px;">⏳ ' + T.soon + '</div>' : ''}
+            <div class="card-image-container oil-image">
+                <img src="${M.base}aceites/${a.foto}" alt="${a.marca} ${displayName}" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            </div>
+            <div class="card-header">${a.marca}</div>
+            <div class="card-body">
+                <div class="card-title">${displayName}</div>
+                <div class="card-price">${money(a.precio)} <small>${T.each}</small></div>
+                ${variantHTML}
+            </div>
+            <div class="actions">
+                ${(isAgotado || isProximamente)
+                    ? `<button class="btn btn-box" disabled style="background-color: #888; color: #fff; cursor: not-allowed; box-shadow: none;">${T.addOil}</button>`
+                    : `<button class="btn btn-box" onclick="addOilToCart(${index})">${T.addOil}</button>`}
+            </div>`;
+        grid.appendChild(card);
+    });
+}
+
+function addOilToCart(idx) {
+    const a = displayedOils[idx];
+    if (!a || a.nombre.toUpperCase().includes("AGOTADO") || a.nombre.toUpperCase().includes("PRÓXIMAMENTE")) return;
+    let name = a.nombre.trim();
+    if (name.includes('(') && extractVariants(name)) name = name.split('(')[0].trim();
+    const vSel = document.getElementById(`oil-variant-${idx}`);
+    let fullName = '🫒 ' + name;
+    if (vSel) fullName += ` (Elegida: ${vSel.value})`;
+    const exist = cart.find(i => i.bodega === a.marca && i.nombre === fullName && i.isBox === false);
+    if (exist) exist.qty += 1; else cart.push({ bodega: a.marca, nombre: fullName, precio: a.precio, qty: 1, isBox: false, aceite: true });
+    updateCartUI(); showToast(T.toastOil);
+}
+
+// Botón "Aceites" del encabezado: muestra todo el catálogo y baja a la sección de aceites
+function goToOils() {
+    showingOffers = false;
+    document.getElementById('btn-ofertas').style.boxShadow = 'none';
+    document.getElementById('offers-bar').style.display = 'none';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('bodegaFilter').value = 'all';
+    renderProducts();
+    // Los logos de arriba se cargan mientras baja la página y corren la posición:
+    // se hace un salto directo y se corrige otra vez cuando terminaron de cargar.
+    const irAAceites = () => { const el = document.getElementById('aceites'); if (el) el.scrollIntoView({ block: 'start' }); };
+    irAAceites();
+    setTimeout(irAAceites, 400);
+    setTimeout(irAAceites, 1200);
 }
 
 function addToCartBox(idx, qty) {
@@ -421,7 +508,8 @@ function sendOrder() {
     }
 
 
-    msg += `-------------------\nTotal de botellas: ${totalBotellas}\n`;
+    const totalAceites = cart.filter(i => i.aceite).reduce((acc, i) => acc + i.qty, 0);
+    msg += `-------------------\nTotal de unidades: ${totalBotellas}${totalAceites ? ` (${totalBotellas - totalAceites} vinos + ${totalAceites} aceites)` : ''}\n`;
     // Detalle de cajas: cerradas por un lado y mixtas (o botellas sueltas) por otro
     if (cajasCerradasCount > 0) {
         msg += `Cajas cerradas: ${cajasCerradasCount}\n`;
@@ -429,7 +517,7 @@ function sendOrder() {
     if (botellasMixtasCount > 0) {
         const mixtasCompletas = Math.floor(botellasMixtasCount / 6);
         const sueltas = botellasMixtasCount % 6;
-        if (mixtasCompletas > 0) msg += `Cajas mixtas: ${mixtasCompletas} (${mixtasCompletas * 6} botellas)\n`;
+        if (mixtasCompletas > 0) msg += `Cajas mixtas: ${mixtasCompletas} (${mixtasCompletas * 6} unidades)\n`;
         if (sueltas > 0) msg += `Botellas sueltas: ${sueltas}\n`;
     }
     msg += `💰 *TOTAL: $${Math.round(total).toLocaleString('es-AR')}*\n`;

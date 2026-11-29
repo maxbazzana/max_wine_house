@@ -337,6 +337,15 @@
         }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
+        /* ACEITES DE OLIVA */
+        .oils-title { grid-column: 1 / -1; margin-top: 25px; padding: 20px 5px 5px; border-top: 2px solid #eee; scroll-margin-top: 90px; }
+        .oils-title h2 { margin: 0 0 6px; color: var(--primary); font-size: 1.6rem; }
+        .oils-title p { margin: 0; color: #666; font-size: 0.95rem; }
+        .card-image-container.oil-image { background: #fff; animation: none; height: 240px; }
+        .card-image-container.oil-image img { max-height: 95%; filter: none; border-radius: 0; }
+        /* Con el botón de aceites hay 4 íconos: en celulares se achican un poco para que entre el nombre */
+        @media (max-width: 420px) { .header-actions { gap: 5px; } .cart-icon { padding: 0 7px; min-width: 38px; min-height: 40px; } }
+
         /* GRID PRODUCTOS */
         .container { 
             max-width: 1200px; 
@@ -648,6 +657,9 @@
             <a href="guia-mendoza.html" class="cart-icon" title="Guide to visiting wineries in Mendoza">
                 🍇<span class="nav-text">Mendoza Guide</span>
             </a>
+            <div id="btn-aceites" class="cart-icon" onclick="goToOils()" title="View olive oils">
+                🫒<span class="nav-text">Olive oils</span>
+            </div>
             <div id="btn-ofertas" class="cart-icon" onclick="filterOffers()" style="background: var(--btn-offer); border-color: var(--btn-offer);" title="View offers">
                 🔥<span class="nav-text">Offers</span>
             </div>
@@ -838,8 +850,13 @@
             toastBottle: 'Bottle added',
             emptyCart: 'Your order is empty.',
             chosen: 'Selected:',
-            missingOne: '⚠️ Add <strong>1</strong> more single bottle to complete the mixed case of 6.',
-            missingMany: n => `⚠️ Add <strong>${n}</strong> more single bottles to complete the mixed case of 6.`,
+            missingOne: '⚠️ Add <strong>1</strong> more item (wine or olive oil) to complete the mixed case of 6.',
+            missingMany: n => `⚠️ Add <strong>${n}</strong> more items (wines or olive oils) to complete the mixed case of 6.`,
+            oilsTitle: '🫒 Olive Oils',
+            oilsIntro: 'Each olive oil counts as one unit in the mixed case of 6, just like a bottle of wine.',
+            addOil: '+1 Olive oil',
+            toastOil: 'Olive oil added',
+            option: 'Option:',
             validOrder: '✅ Your order is valid. All set!',
             aliasCopied: 'Alias copied',
             alertFill: 'Please fill in your details and choose a payment method.',
