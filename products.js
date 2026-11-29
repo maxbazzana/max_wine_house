@@ -144,7 +144,7 @@ products.forEach(p => {
 // Para marcar (AGOTADO) o (PRÓXIMAMENTE), agregarlo al nombre igual que en los vinos.
 const aceites = [
     { marca: "LAUR", nombre: "Gran Laur Ultra Premium 750 ml con estuche", precio: 153300, foto: "gran-laur.webp" },
-    { marca: "LAUR", nombre: "Gran Mendoza Premium 500 ml", precio: 18500, foto: "laur-gran-mendoza-500.webp" },
+    { marca: "LAUR", nombre: "Gran Mendoza Premium 500 ml", precio: 18000, foto: "laur-gran-mendoza-500.webp" },
     { marca: "LAUR", nombre: "Virgen Extra 500 ml", precio: 14000, foto: "laur-virgen-extra-500.webp" },
     { marca: "LAUR", nombre: "Cruz de Piedra Orgánico 500 ml (Botella / Lata)", precio: 17000, foto: "laur-cruz-de-piedra.webp" },
     { marca: "FAMILIA ZUCCARDI", nombre: "Arauco 500 ml", precio: 28000, foto: "zuccardi-arauco.webp" },
