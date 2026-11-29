@@ -143,7 +143,7 @@ products.forEach(p => {
 // "foto" es el archivo dentro de la carpeta aceites/. Para opciones (botella / lata) se usa el paréntesis con "/", igual que en los vinos.
 // Para marcar (AGOTADO) o (PRÓXIMAMENTE), agregarlo al nombre igual que en los vinos.
 const aceites = [
-    { marca: "LAUR", nombre: "Gran Laur Ultra Premium 750 ml con estuche", precio: 153300, foto: "gran-laur.webp" },
+    { marca: "LAUR", nombre: "Gran Laur Ultra Premium 750 ml con estuche", precio: 154000, foto: "gran-laur.webp" },
     { marca: "LAUR", nombre: "Gran Mendoza Premium 500 ml", precio: 18000, foto: "laur-gran-mendoza-500.webp" },
     { marca: "LAUR", nombre: "Virgen Extra 500 ml", precio: 14000, foto: "laur-virgen-extra-500.webp" },
     { marca: "LAUR", nombre: "Cruz de Piedra Orgánico 500 ml (Botella / Lata)", precio: 17000, foto: "laur-cruz-de-piedra.webp" },
