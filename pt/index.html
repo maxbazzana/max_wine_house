@@ -866,7 +866,18 @@
         }
     };
 </script>
-<script src="../products.js"></script>
-<script src="../tienda.js"></script>
+<script>
+    // Carga el catálogo y la tienda siempre actualizados (evita que el navegador muestre precios viejos guardados en caché).
+    (function () {
+        var v = Date.now();
+        ['../products.js', '../tienda.js'].forEach(function (f) {
+            var s = document.createElement('script');
+            s.src = f + '?v=' + v;
+            s.async = false; // respeta el orden: primero products.js, después tienda.js
+            document.body.appendChild(s);
+        });
+    })();
+</script>
+<noscript><p style="text-align:center;padding:20px;">Activá JavaScript para ver el catálogo.</p></noscript>
 </body>
 </html>
