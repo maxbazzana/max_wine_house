@@ -211,6 +211,31 @@
     .pill .txt{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* WhatsApp flotante (igual que en la tienda) */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+            color: #FFF;
+        }
 </style>
 </head>
 <body>
@@ -397,7 +422,7 @@
         <h4>Lodge Atamisque</h4>
         <span class="where">San José · Tupungato</span>
         <p>Pocas habitaciones dentro del complejo de la bodega, con restaurante, golf y pesca de truchas.</p>
-        <div class="acts"><a class="act act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Flodge-atamisque.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a><a class="act" href="https://wa.me/5491130529102?text=Hola%20MWH%2C%20vi%20el%20Lodge%20Atamisque%20en%20la%20gu%C3%ADa%20y%20me%20gustar%C3%ADa%20quedarme%20ah%C3%AD.%20%C2%BFMe%20pas%C3%A1s%20disponibilidad%20y%20tarifas%3F%20Somos%20___%20personas%2C%20fechas%3A%20___." rel="noopener" target="_blank">Consultar</a><a class="act act-wine" href="index.html">Probá sus vinos</a></div>
+        <div class="acts"><a class="act act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Flodge-atamisque.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a><a class="act act-wine" href="index.html">Probá sus vinos</a></div>
       </article>
       <article class="entry">
         <figure class="shot">
@@ -407,7 +432,7 @@
         <h4>Posada Salentein</h4>
         <span class="where">Los Árboles · Valle de Uco</span>
         <p>Dormir dentro de una de las bodegas más visitadas del país, con su cava en forma de anfiteatro y un centro de arte a pasos.</p>
-        <div class="acts"><a class="act act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Fposada-salentein-valle-de-uco.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a><a class="act" href="https://wa.me/5491130529102?text=Hola%20MWH%2C%20me%20interesa%20dormir%20en%20Posada%20Salentein.%20%C2%BFMe%20pas%C3%A1s%20disponibilidad%20y%20tarifas%3F%20Somos%20___%20personas%2C%20fechas%3A%20___." rel="noopener" target="_blank">Consultar</a></div>
+        <div class="acts"><a class="act act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Fposada-salentein-valle-de-uco.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a></div>
       </article>
   </section>
 
@@ -449,19 +474,19 @@
             <strong>Diplomatic Hotel</strong>
             <span class="where">Centro de Mendoza</span>
             <p>El más elegido y mejor puntuado del centro, con vista a la montaña y un desayuno muy elogiado.</p>
-            <div class="stay-btns"><a class="day-act day-act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Fdiplomatic-mendoza.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a><a class="stay-ask" href="https://wa.me/5491130529102?text=Hola%20MWH%2C%20para%20el%20itinerario%20de%203%20d%C3%ADas%20de%20la%20gu%C3%ADa%20me%20interesa%20el%20Diplomatic%20Hotel.%20%C2%BFMe%20pas%C3%A1s%20disponibilidad%20y%20tarifas%3F%20Somos%20___%20personas%2C%20fechas%3A%20___." rel="noopener" target="_blank">Consultar</a></div>
+            <div class="stay-btns"><a class="day-act day-act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Fdiplomatic-mendoza.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a></div>
           </div>
           <div class="stay-opt">
             <strong>Park Hyatt Mendoza</strong>
             <span class="where">Centro de Mendoza</span>
             <p>El clásico de lujo frente a la plaza principal, con spa y restaurantes propios.</p>
-            <div class="stay-btns"><a class="day-act day-act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Fpark-hyatt-mendoza-casino-spa.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a><a class="stay-ask" href="https://wa.me/5491130529102?text=Hola%20MWH%2C%20para%20el%20itinerario%20de%203%20d%C3%ADas%20de%20la%20gu%C3%ADa%20me%20interesa%20el%20Park%20Hyatt%20Mendoza.%20%C2%BFMe%20pas%C3%A1s%20disponibilidad%20y%20tarifas%3F%20Somos%20___%20personas%2C%20fechas%3A%20___." rel="noopener" target="_blank">Consultar</a></div>
+            <div class="stay-btns"><a class="day-act day-act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Fpark-hyatt-mendoza-casino-spa.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a></div>
           </div>
           <div class="stay-opt">
             <strong>Lares de Chacras</strong>
             <span class="where">Chacras de Coria · Luján de Cuyo</span>
             <p>Tranquilidad entre viñedos y el mejor puntaje de la zona, más cerca de las bodegas de Luján.</p>
-            <div class="stay-btns"><a class="day-act day-act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Flares-de-chacras.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a><a class="stay-ask" href="https://wa.me/5491130529102?text=Hola%20MWH%2C%20para%20el%20itinerario%20de%203%20d%C3%ADas%20de%20la%20gu%C3%ADa%20me%20interesa%20Lares%20de%20Chacras.%20%C2%BFMe%20pas%C3%A1s%20disponibilidad%20y%20tarifas%3F%20Somos%20___%20personas%2C%20fechas%3A%20___." rel="noopener" target="_blank">Consultar</a></div>
+            <div class="stay-btns"><a class="day-act day-act-main" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fhotel%2Far%2Flares-de-chacras.es.html" rel="sponsored noopener" target="_blank">Ver en Booking</a></div>
           </div>
         </div>
         <div class="stay-more"><div><strong>¿Preferís otra opción?</strong><span>Todos los alojamientos de Mendoza, con precios y disponibilidad al día.</span></div><a class="day-act" href="https://www.dpbolvw.net/click-101926226-17401013?url=https%3A%2F%2Fwww.booking.com%2Fcity%2Far%2Fmendoza.es.html" rel="sponsored noopener" target="_blank">🏨 Ver hoteles en Booking.com</a></div>
@@ -540,5 +565,10 @@
     });
   })();
 </script>
+<a href="https://wa.me/5491130529102" class="whatsapp-float" target="_blank" title="Contáctanos por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+    </svg>
+</a>
 </body>
 </html>
