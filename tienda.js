@@ -426,6 +426,22 @@ function copyAlias() {
     navigator.clipboard.writeText("bazzana.max-1906").then(() => showToast(T.aliasCopied));
 }
 
+// ===== Menú desplegable del encabezado (pantallas chicas) =====
+function toggleMenu(force) {
+    const h = document.querySelector('header');
+    const open = typeof force === 'boolean' ? force : !h.classList.contains('menu-open');
+    h.classList.toggle('menu-open', open);
+    const b = document.getElementById('menu-toggle');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+// Se cierra al elegir una opción, al tocar fuera del menú o con la tecla Escape
+document.addEventListener('click', e => {
+    const h = document.querySelector('header');
+    if (!h || !h.classList.contains('menu-open')) return;
+    if (e.target.closest('#nav-links .cart-icon') || !e.target.closest('#nav-links, #menu-toggle')) toggleMenu(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+
 function openCart() { document.getElementById('cartModal').style.display = 'block'; }
 function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
 function openRulesModal() { document.getElementById('rulesModal').style.display = 'block'; }
