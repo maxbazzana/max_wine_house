@@ -10,7 +10,7 @@ let products = [
     { bodega: "ALFA CRUX", nombre: "Alfa Crux Corte Uco (AGOTADO)", precio: 42000, precioMinorista: 45000, foto: "alfa-crux-crux-corte" },
     { bodega: "ALMA NEGRA (Ernesto Catena)", nombre: "Tinto Blend (OFERTA)", precio: 22000, precioMinorista: 23000, foto: "alma-negra-blend" },
     { bodega: "ALMA NEGRA (Ernesto Catena)", nombre: "Brut Nature Rose", precio: 27000, precioMinorista: 29000, foto: "alma-negra-rose" },
-    { bodega: "ALTOS LAS HORMIGAS", nombre: "Terroir Malbec (Valle de Uco / Luján de Cuyo)", precio: 15000, precioMinorista: 17000, foto: ["altos-las-hormigas-terroir-malbec-valle-de-uco", "altos-las-hormigas-terroir-malbec-lujan-de-cuyo"] },
+    { bodega: "ALTOS LAS HORMIGAS", nombre: "Terroir Malbec (Luján de Cuyo / Valle de Uco)", precio: 15000, precioMinorista: 17000, foto: ["altos-las-hormigas-terroir-malbec-lujan-de-cuyo", "altos-las-hormigas-terroir-malbec-valle-de-uco"] },
     { bodega: "ALTOS LAS HORMIGAS", nombre: "Jardín de Hormigas Meteora Malbec (OFERTA)", precio: 46000, precioMinorista: 49000, foto: "altos-las-hormigas-meteora" },
     { bodega: "ALTOS LAS HORMIGAS", nombre: "Appellation Malbec (Paraje Altamira / Paraje Gualtallary)", precio: 58000, precioMinorista: 59900, foto: ["altos-las-hormigas-appellation-altamira", "altos-las-hormigas-appellation-gualtallary"] },
     { bodega: "ATAMISQUE", nombre: "Catalpa Assemblage", precio: 18000, precioMinorista: 19900, foto: "catalpa-catalpa" },
