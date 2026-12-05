@@ -263,7 +263,8 @@ let wineIdx = null;
 
 function fotoDe(p, vIndex) {
     if (!p.foto) return null;
-    return Array.isArray(p.foto) ? (p.foto[vIndex] || p.foto[0]) : p.foto;
+    // En las variedades sin foto se pone null: la ventana se abre igual, sin imagen
+    return Array.isArray(p.foto) ? (p.foto[vIndex] === undefined ? p.foto[0] : p.foto[vIndex]) : p.foto;
 }
 
 function initWineModal() {
@@ -354,7 +355,8 @@ function changeWineVariant(vIndex) {
     const p = displayedProducts[wineIdx];
     const slug = fotoDe(p, vIndex);
     const img = document.getElementById('wine-img');
-    img.src = `${M.base}img/vinos/${slug}.webp`;
+    img.parentElement.style.display = slug ? '' : 'none';
+    if (slug) img.src = `${M.base}img/vinos/${slug}.webp`; else img.removeAttribute('src');
     img.alt = `${p.bodega} ${p.nombre}`;
     const cardSel = document.getElementById(`variant-select-${wineIdx}`);
     if (cardSel) cardSel.selectedIndex = vIndex;
