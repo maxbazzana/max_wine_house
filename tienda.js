@@ -258,7 +258,7 @@ const LUPA_TXT = {
     en: { see: 'View wine', origin: 'Origin', glass: 'In the glass', pair: 'Pairing', serve: 'Serve', close: 'Close' },
     pt: { see: 'Ver vinho', origin: 'Origem', glass: 'Na taça', pair: 'Harmonização', serve: 'Servir', close: 'Fechar' }
 };
-const TL = LUPA_TXT[M.lang] || LUPA_TXT.es;
+const TL = LUPA_TXT[(M.lang || 'es').slice(0, 2)] || LUPA_TXT.es;
 let wineIdx = null;
 
 function fotoDe(p, vIndex) {
@@ -360,7 +360,8 @@ function changeWineVariant(vIndex) {
     img.alt = `${p.bodega} ${p.nombre}`;
     const cardSel = document.getElementById(`variant-select-${wineIdx}`);
     if (cardSel) cardSel.selectedIndex = vIndex;
-    const f = (M.lang === 'es' && typeof fichas !== 'undefined') ? fichas[slug] : null;
+    const src = M.lang === 'es' ? (typeof fichas !== 'undefined' ? fichas : null) : (typeof fichasTr !== 'undefined' ? fichasTr : null);
+    const f = src ? src[slug] : null;
     document.getElementById('wine-ficha').innerHTML = f ? `
         ${f.frase ? `<div class="wine-quote">“${f.frase}”</div>` : ''}
         ${f.origen ? `<div class="wine-row"><b>${TL.origin}:</b> ${f.origen}</div>` : ''}
