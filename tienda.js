@@ -229,7 +229,8 @@ function renderProducts() {
             ${isAgotado ? '<div class="offer-badge" style="background-color: #555; right: 10px;">🚫 ' + T.soldOut + '</div>' : ''}
             ${isProximamente ? '<div class="offer-badge" style="background-color: #555; right: 10px;">⏳ ' + T.soon + '</div>' : ''}
             ${isExclusivo ? '<div class="offer-badge" style="left: 10px; right: auto; background-color: #2c3e50;">' + T.exclusive + '</div>' : ''}
-            <div class="card-image-container">
+            <div class="card-image-container${p.foto ? ' has-foto' : ''}"${p.foto ? ` onclick="openWine(${index})"` : ''}>
+                ${p.foto ? `<button class="btn-lupa" type="button" aria-label="${TL.see}">🔍 ${TL.see}</button>` : ''}
                 <img src="${imagePath}" alt="${T.logoAlt(p.bodega)}" loading="${index < 6 ? 'eager' : 'lazy'}" decoding="async" onerror="this.style.display='none'">
             </div>
             <div class="card-header">${p.bodega}</div>
@@ -247,6 +248,136 @@ function renderProducts() {
         grid.appendChild(card);
     });
     renderOils(grid, search, bodega);
+}
+
+// ===== Lupita 🔍: ventana con la foto de la botella y los datos del vino =====
+// Las fotos están en img/vinos/ y se asignan en products.js con "foto" (una por variedad cuando hay varias).
+// Las fichas (descripción) están al final de products.js y se muestran solo en español.
+const LUPA_TXT = {
+    es: { see: 'Ver vino', origin: 'Origen', glass: 'En la copa', pair: 'Maridaje', serve: 'Servir', close: 'Cerrar' },
+    en: { see: 'View wine', origin: 'Origin', glass: 'In the glass', pair: 'Pairing', serve: 'Serve', close: 'Close' },
+    pt: { see: 'Ver vinho', origin: 'Origem', glass: 'Na taça', pair: 'Harmonização', serve: 'Servir', close: 'Fechar' }
+};
+const TL = LUPA_TXT[M.lang] || LUPA_TXT.es;
+let wineIdx = null;
+
+function fotoDe(p, vIndex) {
+    if (!p.foto) return null;
+    return Array.isArray(p.foto) ? (p.foto[vIndex] || p.foto[0]) : p.foto;
+}
+
+function initWineModal() {
+    const css = document.createElement('style');
+    css.textContent = `
+        .card-image-container { position: relative; }
+        .btn-lupa { position: absolute; bottom: 10px; right: 10px; z-index: 5; background: rgba(255,255,255,0.92); color: #4a041c; border: none; border-radius: 20px; padding: 6px 12px; font-size: 0.8rem; font-weight: bold; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+        .btn-lupa:hover { background: #fff; transform: scale(1.05); }
+        .card-image-container.has-foto { cursor: zoom-in; }
+        .wine-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2100; align-items: center; justify-content: center; padding: 15px; }
+        .wine-modal.open { display: flex; }
+        .wine-box { background: #fff; border-radius: 14px; max-width: 760px; width: 100%; max-height: 92vh; overflow-y: auto; display: flex; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+        .wine-photo { flex: 0 0 42%; background: #fff; display: flex; align-items: center; justify-content: center; padding: 20px; border-right: 1px solid #eee; }
+        .wine-photo img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+        .wine-info { flex: 1; padding: 26px 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+        .wine-bodega { font-size: 0.8rem; letter-spacing: 1px; color: #800020; font-weight: bold; text-transform: uppercase; }
+        .wine-name { font-size: 1.35rem; font-weight: bold; color: #222; line-height: 1.25; }
+        .wine-quote { font-style: italic; color: #555; margin: 4px 0; line-height: 1.45; }
+        .wine-row { font-size: 0.9rem; color: #333; line-height: 1.45; }
+        .wine-row b { color: #4a041c; }
+        .wine-prices { margin-top: 6px; padding-top: 10px; border-top: 1px solid #eee; }
+        .wine-close { position: absolute; top: 8px; right: 12px; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #555; z-index: 2; line-height: 1; }
+        .wine-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 10px; }
+        .wine-actions .btn { flex: 1; }
+        @media (max-width: 640px) {
+            .wine-box { flex-direction: column; }
+            .wine-photo { border-right: none; border-bottom: 1px solid #eee; padding: 15px; }
+            .wine-photo img { max-height: 38vh; }
+            .wine-info { padding: 18px 16px 16px; }
+        }`;
+    document.head.appendChild(css);
+    const m = document.createElement('div');
+    m.id = 'wineModal';
+    m.className = 'wine-modal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="wine-box">
+            <button class="wine-close" onclick="closeWine()" aria-label="${TL.close}">&times;</button>
+            <div class="wine-photo"><img id="wine-img" alt=""></div>
+            <div class="wine-info" id="wine-info"></div>
+        </div>`;
+    m.addEventListener('click', e => { if (e.target === m) closeWine(); });
+    document.body.appendChild(m);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWine(); });
+}
+
+function openWine(idx) {
+    const p = displayedProducts[idx];
+    if (!p || !p.foto) return;
+    wineIdx = idx;
+    const unitsInBox = p.uCaja || 6;
+    const variants = extractVariants(p.nombre);
+    const isAgotado = /AGOTADO|PRÓXIMAMENTE/i.test(p.nombre);
+    let displayName = p.nombre.replace(/\(OFERTA\)/gi, "").replace(/\(AGOTADO\)/gi, "").replace(/\(PRÓXIMAMENTE\)/gi, "").trim();
+    if (variants) displayName = displayName.split('(')[0].trim();
+    const cardSel = document.getElementById(`variant-select-${idx}`);
+    const vIndex = cardSel ? cardSel.selectedIndex : 0;
+
+    const selHTML = variants ? `
+        <div class="variant-selector" style="margin:0">
+            <label>${T.variety}</label>
+            <select id="wine-variant" class="variant-select" onchange="changeWineVariant(this.selectedIndex)">
+                ${variants.map((v, i) => `<option value="${v}" ${i === vIndex ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+        </div>` : '';
+
+    const disabled = isAgotado ? 'disabled style="opacity:0.6;cursor:not-allowed"' : '';
+    document.getElementById('wine-info').innerHTML = `
+        <div class="wine-bodega">${p.bodega}</div>
+        <div class="wine-name">${displayName}</div>
+        ${selHTML}
+        <div id="wine-ficha"></div>
+        <div class="wine-prices">
+            <div class="card-price">${money(p.precio)} <small>${T.each}</small></div>
+            <span class="box-price">${T.boxOf(unitsInBox)} ${money(p.caja)}</span>
+            ${p.precioMinorista ? `<span class="box-price" style="color:#666;font-weight:500;">${T.retail} ${money(p.precioMinorista)} ${T.each}</span>` : ''}
+        </div>
+        <div class="wine-actions">
+            ${p.soloCaja ? '' : `<button class="btn btn-bottle" ${disabled} onclick="wineBuy(false)">${T.addBottle}</button>`}
+            <button class="btn btn-box" ${disabled} onclick="wineBuy(true)">${T.addBox}</button>
+        </div>`;
+    changeWineVariant(vIndex);
+    document.getElementById('wineModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function changeWineVariant(vIndex) {
+    const p = displayedProducts[wineIdx];
+    const slug = fotoDe(p, vIndex);
+    const img = document.getElementById('wine-img');
+    img.src = `${M.base}img/vinos/${slug}.webp`;
+    img.alt = `${p.bodega} ${p.nombre}`;
+    const cardSel = document.getElementById(`variant-select-${wineIdx}`);
+    if (cardSel) cardSel.selectedIndex = vIndex;
+    const f = (M.lang === 'es' && typeof fichas !== 'undefined') ? fichas[slug] : null;
+    document.getElementById('wine-ficha').innerHTML = f ? `
+        ${f.frase ? `<div class="wine-quote">“${f.frase}”</div>` : ''}
+        ${f.origen ? `<div class="wine-row"><b>${TL.origin}:</b> ${f.origen}</div>` : ''}
+        ${f.copa ? `<div class="wine-row"><b>${TL.glass}:</b> ${f.copa}</div>` : ''}
+        ${f.maridaje ? `<div class="wine-row"><b>${TL.pair}:</b> ${f.maridaje}</div>` : ''}
+        ${f.servir ? `<div class="wine-row"><b>${TL.serve}:</b> ${f.servir}</div>` : ''}` : '';
+}
+
+function wineBuy(box) {
+    const p = displayedProducts[wineIdx];
+    if (box) addToCartBox(wineIdx, p.uCaja || 6); else addToCart(wineIdx, 1);
+    closeWine();
+}
+
+function closeWine() {
+    const m = document.getElementById('wineModal');
+    if (!m || !m.classList.contains('open')) return;
+    m.classList.remove('open');
+    document.body.style.overflow = '';
 }
 
 // ===== Aceites de oliva =====
@@ -543,6 +674,7 @@ function sendOrder() {
 }
 
 function init() {
+    initWineModal();
     const bodegas = [...new Set(products.map(p => p.bodega))].sort();
     const sel = document.getElementById('bodegaFilter');
     bodegas.forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; sel.appendChild(o); });
