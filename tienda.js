@@ -676,8 +676,47 @@ function sendOrder() {
     window.open(`https://wa.me/5491130529102?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
+// ===== Datos estructurados para Google (fichas de vinos) =====
+// Genera un bloque JSON-LD con cada vino (nombre, bodega, foto, ficha y precio) en el idioma de la página.
+// Se arma solo a partir de products.js y las fichas: no hay que mantenerlo a mano.
+function addWineSchema() {
+    try {
+        const src = M.lang === 'es' ? (typeof fichas !== 'undefined' ? fichas : null) : (typeof fichasTr !== 'undefined' ? fichasTr : null);
+        const items = [];
+        products.forEach(p => {
+            const slug = fotoDe(p, 0);
+            if (!slug) return;
+            const nombre = p.nombre.replace(/\s*\((OFERTA|AGOTADO|PRÓXIMAMENTE)\)/g, '').trim();
+            const f = src ? src[slug] : null;
+            const desc = f ? [f.frase, f.copa, f.origen].filter(Boolean).join(' ') : '';
+            const avail = /\(AGOTADO\)/.test(p.nombre) ? 'OutOfStock' : /\(PRÓXIMAMENTE\)/.test(p.nombre) ? 'PreOrder' : 'InStock';
+            const prod = {
+                '@type': 'Product',
+                name: `${p.bodega} ${nombre}`,
+                brand: { '@type': 'Brand', name: p.bodega },
+                category: 'Wine',
+                image: new URL(`${M.base}img/vinos/${slug}.webp`, location.href).href,
+                offers: {
+                    '@type': 'AggregateOffer', priceCurrency: 'ARS',
+                    lowPrice: p.precio, highPrice: p.precioMinorista || p.precio,
+                    availability: 'https://schema.org/' + avail,
+                    seller: { '@type': 'Organization', name: 'Max Wine House' }
+                }
+            };
+            if (desc) prod.description = desc;
+            items.push({ '@type': 'ListItem', position: items.length + 1, item: prod });
+        });
+        const data = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Max Wine House', itemListElement: items };
+        const s = document.createElement('script');
+        s.type = 'application/ld+json'; s.id = 'wine-schema';
+        s.textContent = JSON.stringify(data);
+        document.head.appendChild(s);
+    } catch (e) { /* nunca romper la tienda por esto */ }
+}
+
 function init() {
     initWineModal();
+    addWineSchema();
     const bodegas = [...new Set(products.map(p => p.bodega))].sort();
     const sel = document.getElementById('bodegaFilter');
     bodegas.forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; sel.appendChild(o); });
